@@ -7,6 +7,7 @@ use App\Forms\ContactForm;
 use App\Forms\InfosRadioContactForm;
 use App\Forms\InfosTeleContactForm;
 use App\Forms\InfosTraficContactForm;
+use App\Forms\YemvContactForm;
 use Illuminate\Support\ServiceProvider;
 
 class FormServiceProvider extends ServiceProvider
@@ -17,5 +18,6 @@ class FormServiceProvider extends ServiceProvider
         FormRegistry::register('24infosradio', InfosRadioContactForm::class);
         FormRegistry::register('24infostele', InfosTeleContactForm::class);
         FormRegistry::register('24infostrafic', InfosTraficContactForm::class);
+        FormRegistry::register('yemv', YemvContactForm::class);
     }
 }

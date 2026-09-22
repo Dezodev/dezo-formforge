@@ -59,12 +59,43 @@
             box-shadow: 0 0 0 3px color-mix(in srgb, var(--ff-color) 10%, transparent);
         }
 
-        .fi-fo-field-wrp { margin-bottom: 1rem; }
+        /* Filament v5 : le wrapper de champ s'appelle .fi-fo-field (.fi-fo-field-wrp en v4). */
+        .fi-fo-field { margin-bottom: 1rem; }
 
-        .fi-fo-field-wrp-error-message {
+        .fi-fo-field-error-message {
             color: #dc2626;
             font-size: 0.8125rem;
             margin-top: 0.25rem;
+        }
+
+        /*
+         * Grille des champs. Sans panel Filament, la directive de styles Filament ne charge que
+         * les polices et le JS ici, pas la feuille de styles du thème (app.css) qui définit
+         * normalement .fi-grid — on réimplémente donc juste ce qu'il faut pour consommer les
+         * propriétés CSS (--cols-default, --col-span-default…) que Filament pose déjà en inline.
+         */
+        .fi-grid {
+            display: grid;
+            gap: 1rem 1.25rem;
+        }
+        .fi-grid-cols {
+            grid-template-columns: var(--cols-default);
+        }
+        .fi-grid-col {
+            grid-column: var(--col-span-default, span 1 / span 1);
+        }
+
+        /*
+         * Repli à 1 colonne sur petite largeur. Pas de breakpoint Tailwind (sm, 640px…) :
+         * l'iframe fait sa propre largeur (son propre document, ses propres media queries),
+         * bien plus étroite que 640px sur la plupart des sites hôtes — ce fixe la vraie largeur
+         * à laquelle on distingue un mobile d'un simple site qui affiche le formulaire à côté
+         * d'autre chose.
+         */
+        @media (max-width: 480px) {
+            .fi-grid-cols {
+                grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+            }
         }
 
         button[type="submit"] {

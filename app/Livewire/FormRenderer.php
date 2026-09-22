@@ -40,8 +40,14 @@ class FormRenderer extends Component implements HasForms
 
     public function form(Schema $schema): Schema
     {
+        $definition = $this->getFormDefinition();
+
+        // Pas de breakpoint Tailwind ('sm', 640px…) : l'iframe fait sa propre largeur, souvent
+        // bien inférieure à 640px selon le site hôte. On applique les colonnes sans condition de
+        // largeur ; le repli à 1 colonne sur mobile est géré en CSS pur (voir iframe-layout).
         return $schema
-            ->components($this->getFormDefinition()->schemaWithCaptcha())
+            ->columns(['default' => $definition->columns])
+            ->components($definition->schemaWithCaptcha())
             ->statePath('data');
     }
 

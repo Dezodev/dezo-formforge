@@ -10,6 +10,7 @@ abstract class BaseForm implements FormInterface
     public string $slug;
     public string $title;
     public string $notifyEmail;
+    public int $columns = 1;
     public string $submitLabel = 'Envoyer';
     public string $successMessage = 'Votre message a bien été envoyé. Merci !';
 
@@ -17,7 +18,7 @@ abstract class BaseForm implements FormInterface
     {
         return [
             ...$this->schema(),
-            Turnstile::make('captcha')->theme('auto'),
+            Turnstile::make('captcha')->theme('auto')->columnSpanFull(),
         ];
     }
 }
